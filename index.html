@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de" data-thema="dunkel">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HabitQuest</title>
+  <meta name="description" content="HabitQuest – gesunde Gewohnheiten Schritt für Schritt, mit Questcoon.">
+  <!-- iPhone: als Web-App vom Home-Bildschirm, ohne Safari-Leisten -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="HabitQuest">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1b1e22">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="kopf">
+    <div class="kopf-links">
+      <a class="logo" href="#/heute"><span id="logo-figur"></span><span>Habit<b>Quest</b></span></a>
+      <div class="punkte-anzeige" title="Deine Punkte (Einlösen folgt später)">
+        <span class="muenze" aria-hidden="true"></span>
+        <b class="zaehler" id="punkte-zahl" data-ziel="0">0</b>
+        <span class="punkte-plus" id="punkte-plus" hidden></span>
+      </div>
+    </div>
+    <nav>
+      <a href="#/heute" data-ansicht="heute">Heute</a>
+      <a href="#/neu" data-ansicht="neu">Neue Gewohnheit</a>
+      <button class="thema-knopf" id="thema-knopf" type="button" title="Hellen Modus einschalten" aria-label="Hellen Modus einschalten">☀️</button>
+    </nav>
+  </header>
+
+  <main id="inhalt">
+    <noscript><div class="meldung fehler">HabitQuest braucht JavaScript.</div></noscript>
+  </main>
+
+  <footer>
+    HabitQuest ist ein Studienprototyp zur Unterstützung von Alltagsgewohnheiten. Die App stellt keine Diagnosen,
+    gibt keine Therapie- oder Dosierungsempfehlungen und ersetzt keine ärztliche oder pharmazeutische Beratung.
+    Alle Daten bleiben nur auf diesem Gerät.
+    <span class="version">HabitQuest · Projekt J · Version <span id="version"></span></span>
+  </footer>
+
+  <script src="js/logik.js"></script>
+  <script src="js/speicher.js"></script>
+  <script src="js/questcoon.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

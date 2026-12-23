@@ -1,0 +1,293 @@
+/* HabitQuest – verspieltes Design mit Questcoon
+   Schrift: Nunito (SIL Open Font License, liegt in fonts/) */
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/Nunito.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+:root, [data-thema="hell"] {
+  --text: #3c3f4a; --leise: #8a8f9c; --linie: #e6e8ee; --flaeche: #ffffff; --flaeche-2: #f4f7fb; --hinter: #f4f7fb;
+  --gruen: #3fb950; --gruen-dunkel: #2f9e44; --gruen-hell: #e7f8ea; --gruen-rand: #b7ebc1; --gruen-text: #1f6f2d;
+  --blau: #3b82f6; --blau-dunkel: #2563eb; --blau-hell: #eef5ff; --blau-rand: #bfd7ff;
+  --lila: #8b5cf6; --lila-dunkel: #6d28d9;
+  --orange: #ff9f1c; --gelb: #ffc83d; --rot: #e5484d;
+  --gelb-hell: #fff8e1; --gelb-rand: #ffe08a; --gelb-text: #7a5200;
+  --rot-hell: #fff0f0; --rot-rand: #ffc2c4; --rot-text: #a11d23;
+  --flamme: #e8590c; --flamme-hell: #fff1e6; --stern: #b7791f; --plan-text: #5e6370;
+  --knopf-leise: #b8bcc6; --medaille-leer: #d5d8e0;
+  --t-orange: #fff1e0; --t-blau: #e6f0ff; --t-lila: #f1eaff; --t-gruen: #e7f8ea; --t-tuerkis: #e0f7f6; --t-rosa: #ffe8ef;
+  --level-a: #3fb950; --level-b: #2f9e44; --level-schatten: #237a35;
+  --overlay-bg: rgba(30, 20, 60, .6); --overlay-schatten: #d9cff5;
+  --punkte: #b7791f; --punkte-rand: #f2c94c; --punkte-hell: #fff8e1;
+  --radius: 20px;
+}
+/* Nachtmodus: Schwarz/Grau mit leuchtenden, leicht aufgehellten Akzenten */
+[data-thema="dunkel"] {
+  color-scheme: dark;
+  --text: #eceef1; --leise: #949ba4; --linie: #2f343b; --flaeche: #1b1e22; --flaeche-2: #24282d; --hinter: #0f1113;
+  --gruen: #3ccf5f; --gruen-dunkel: #279a45; --gruen-hell: rgba(60, 207, 95, .13); --gruen-rand: rgba(60, 207, 95, .45); --gruen-text: #7fe39b;
+  --blau: #4f94ff; --blau-dunkel: #8ab8ff; --blau-hell: rgba(79, 148, 255, .13); --blau-rand: rgba(79, 148, 255, .45);
+  --lila: #a78bfa; --lila-dunkel: #c4b5fd;
+  --gelb: #ffd04d; --rot: #ff6b70;
+  --gelb-hell: rgba(255, 200, 61, .11); --gelb-rand: rgba(255, 200, 61, .4); --gelb-text: #ffd76a;
+  --rot-hell: rgba(255, 107, 112, .12); --rot-rand: rgba(255, 107, 112, .45); --rot-text: #ff9a9e;
+  --flamme: #ff8f45; --flamme-hell: rgba(255, 143, 69, .14); --stern: #ffcf4d; --plan-text: #b3b9c1;
+  --knopf-leise: #6a717a; --medaille-leer: #3a4048;
+  --t-orange: rgba(255, 159, 28, .16); --t-blau: rgba(79, 148, 255, .16); --t-lila: rgba(167, 139, 250, .17);
+  --t-gruen: rgba(60, 207, 95, .15); --t-tuerkis: rgba(45, 212, 191, .16); --t-rosa: rgba(244, 114, 182, .16);
+  --level-a: #3ccf5f; --level-b: #24974a; --level-schatten: #17602f;
+  --overlay-bg: rgba(0, 0, 0, .72); --overlay-schatten: #2a0f63;
+  --punkte: #ffd04d; --punkte-rand: rgba(255, 200, 61, .6); --punkte-hell: rgba(255, 200, 61, .1);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Nunito", ui-rounded, system-ui, sans-serif; color: var(--text);
+       background: var(--hinter); line-height: 1.45; font-weight: 600; }
+main { max-width: 720px; margin: 0 auto; padding: 18px 16px 40px; }
+h1 { font-size: 1.6rem; font-weight: 900; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; font-weight: 800; margin: 0; }
+.leise { color: var(--leise); font-size: .9rem; font-weight: 600; }
+
+/* ------------------------------------------------ Kopf ---- */
+.kopf { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+        padding: 8px 20px; background: var(--flaeche); border-bottom: 2px solid var(--linie); position: sticky; top: 0; z-index: 5; }
+.logo { display: flex; align-items: center; gap: 8px; font-size: 1.45rem; font-weight: 900; color: var(--text); text-decoration: none; }
+.logo b { color: var(--gruen); font-weight: 900; }
+nav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+nav a { padding: 8px 14px; border-radius: 12px; color: var(--leise); font-weight: 800; text-decoration: none; text-transform: uppercase;
+        font-size: .82rem; letter-spacing: .03em; border: 2px solid transparent; }
+nav a:hover { background: var(--flaeche-2); }
+nav a.aktiv { color: var(--blau-dunkel); background: var(--blau-hell); border-color: var(--blau-rand); }
+.testbanner { background: var(--gelb-hell); color: var(--gelb-text); border-bottom: 2px solid var(--gelb-rand); text-align: center; padding: 6px; font-size: .9rem; font-weight: 800; }
+
+/* ------------------------------------------- Meldungen ---- */
+.meldung { padding: 12px 16px; border-radius: 16px; margin-bottom: 14px; border: 2px solid var(--linie); background: var(--flaeche); font-weight: 700; }
+.meldung.erfolg { border-color: var(--gruen-rand); background: var(--gruen-hell); color: var(--gruen-text); }
+.meldung.hinweis { border-color: var(--gelb-rand); background: var(--gelb-hell); color: var(--gelb-text); }
+.meldung.fehler { border-color: var(--rot-rand); background: var(--rot-hell); color: var(--rot-text); }
+
+/* ------------------------------------------ Kennzahlen ---- */
+.kennzahlen { display: flex; gap: 10px; justify-content: center; margin-bottom: 6px; }
+.kennzahl { background: var(--flaeche); border: 2px solid var(--linie); border-radius: 999px; padding: 6px 16px;
+            font-weight: 900; font-size: 1.05rem; }
+.kennzahl.flamme { color: var(--flamme); } .kennzahl.stern { color: var(--stern); } .kennzahl.medaille { color: var(--lila-dunkel); }
+
+/* ----------------------------------- Questcoon + Ring ---- */
+.held { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; margin: 6px 0 14px; }
+.held.klein { grid-template-columns: auto 1fr; }
+.held-figur { display: flex; }
+.sprechblase { position: relative; background: var(--flaeche); border: 2px solid var(--linie); border-radius: 18px;
+               padding: 14px 16px; font-weight: 800; font-size: 1.02rem; }
+.sprechblase::before { content: ""; position: absolute; left: -12px; top: 50%; transform: translateY(-50%);
+                       border: 10px solid transparent; border-right-color: var(--linie); border-left: 0; }
+.sprechblase::after { content: ""; position: absolute; left: -9px; top: 50%; transform: translateY(-50%);
+                      border: 8px solid transparent; border-right-color: var(--flaeche); border-left: 0; }
+.tagesring { position: relative; width: 110px; height: 110px; }
+.tagesring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-hinten { fill: none; stroke: var(--linie); stroke-width: 12; }
+.ring-vorne { fill: none; stroke: var(--gruen); stroke-width: 12; stroke-linecap: round; transition: stroke-dasharray .6s; }
+.ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ring-text b { font-size: 1.5rem; font-weight: 900; }
+.ring-text span { font-size: .8rem; color: var(--leise); }
+.wippen { animation: wippen 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes wippen { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+/* ----------------------------------------- Level-Karte ---- */
+.levelkarte { display: flex; gap: 18px; align-items: center; color: #fff; border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px;
+              background: linear-gradient(135deg, var(--level-a), var(--level-b)); box-shadow: 0 5px 0 var(--level-schatten); }
+.level-abzeichen { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 84px; height: 84px;
+                   border-radius: 50%; background: rgba(255,255,255,.18); border: 3px solid rgba(255,255,255,.5); flex-shrink: 0; }
+.level-klein { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; opacity: .9; }
+.level-zahl { font-size: 2.3rem; font-weight: 900; line-height: 1; }
+.level-info { flex: 1; }
+.level-titel { display: flex; justify-content: space-between; gap: 8px; font-weight: 900; font-size: 1.1rem; margin-bottom: 8px; flex-wrap: wrap; }
+.level-rest { background: var(--gelb); color: #5c3d00; border-radius: 999px; padding: 2px 12px; font-size: .85rem; }
+.balken-zeile { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.balken { flex: 1; height: 16px; border-radius: 999px; background: rgba(255,255,255,.25); overflow: hidden; }
+.balken-fuellung { height: 100%; border-radius: 999px; background: var(--gelb); box-shadow: inset 0 -4px 0 rgba(0,0,0,.08); }
+.balken-text { font-size: .85rem; font-weight: 800; white-space: nowrap; min-width: 82px; text-align: right; }
+.level-hinweis { font-size: .82rem; opacity: .85; margin-top: 6px; }
+
+/* ----------------------------------------- Gewohnheiten ---- */
+.liste { display: grid; gap: 14px; }
+.karte { display: block; background: var(--flaeche); border: 2px solid var(--linie); border-radius: var(--radius); padding: 16px 18px; }
+.karte.gewohnheit { box-shadow: 0 4px 0 var(--linie); }
+.karte-kopf { display: flex; align-items: center; gap: 12px; }
+.symbol { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; flex-shrink: 0; }
+.karte-titel { flex: 1; min-width: 0; }
+.bereich { font-size: .85rem; color: var(--leise); font-weight: 700; }
+.serie { font-weight: 900; font-size: 1.25rem; color: var(--flamme); background: var(--flamme-hell); border-radius: 14px; padding: 6px 12px; white-space: nowrap; }
+.plan { font-style: italic; color: var(--plan-text); margin: 10px 0 12px; font-weight: 600; }
+
+.farbe-orange :is(.symbol, .kachel-symbol) { background: var(--t-orange); } .farbe-blau :is(.symbol, .kachel-symbol) { background: var(--t-blau); }
+.farbe-lila :is(.symbol, .kachel-symbol) { background: var(--t-lila); }     .farbe-gruen :is(.symbol, .kachel-symbol) { background: var(--t-gruen); }
+.farbe-tuerkis :is(.symbol, .kachel-symbol) { background: var(--t-tuerkis); } .farbe-rosa :is(.symbol, .kachel-symbol) { background: var(--t-rosa); }
+
+.woche { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.tag { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.tag-name { font-size: .72rem; color: var(--leise); font-weight: 800; }
+.tag-punkt { width: 100%; max-width: 40px; height: 30px; border-radius: 10px; background: var(--flaeche-2); border: 2px solid var(--linie);
+             display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; }
+.tag.voll .tag-punkt { background: var(--gruen); border-color: var(--gruen-dunkel); }
+
+.aktion { margin-top: 14px; }
+.voll-breit, .voll-breit .knopf { width: 100%; }
+.status { text-align: center; border-radius: 14px; padding: 12px; font-weight: 900; font-size: 1.05rem; }
+.status.erledigt { background: var(--gruen-hell); color: var(--gruen-text); border: 2px solid var(--gruen-rand); }
+.status.verspaetet { background: var(--gelb-hell); color: var(--gelb-text); border: 2px solid var(--gelb-rand); }
+.karte.fertig { border-color: var(--gruen-rand); box-shadow: 0 4px 0 var(--gruen-rand); }
+
+.abzeichen { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; }
+.medaille-klein { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+                  font-size: .72rem; font-weight: 900; color: var(--knopf-leise); background: var(--flaeche-2); border: 2px dashed var(--medaille-leer); }
+.medaille-klein.erhalten { color: #6b4400; background: radial-gradient(circle at 35% 30%, #ffe680, #ffb800); border: 2px solid #e6a100;
+                           box-shadow: 0 3px 0 #c98a00; }
+.loeschen { margin-left: auto; }
+
+.karte.frei { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--blau-dunkel); text-decoration: none;
+              border: 2px dashed var(--blau-rand); background: var(--blau-hell); font-weight: 900; font-size: 1.05rem; }
+.plus { width: 30px; height: 30px; border-radius: 50%; background: var(--blau); color: #fff; display: inline-flex; align-items: center;
+        justify-content: center; font-size: 1.3rem; }
+.karte.gesperrt { display: flex; align-items: center; gap: 14px; color: var(--leise); background: transparent; border-style: dashed; }
+.schloss { font-size: 1.6rem; filter: grayscale(1); opacity: .7; }
+
+/* --------------------------------------------- Knöpfe ---- */
+.knopf { font: inherit; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; background: var(--gruen); color: #fff;
+         border: 0; border-radius: 16px; padding: 10px 20px; cursor: pointer; box-shadow: 0 4px 0 var(--gruen-dunkel);
+         transition: transform .05s, box-shadow .05s, filter .15s; }
+.knopf:hover { filter: brightness(1.05); }
+.knopf:active { transform: translateY(4px); box-shadow: 0 0 0 var(--gruen-dunkel); }
+.knopf.gross { padding: 14px 24px; font-size: 1.05rem; }
+.knopf-zweit { font: inherit; font-weight: 800; background: var(--flaeche); color: var(--blau-dunkel); border: 2px solid var(--linie);
+               border-radius: 14px; padding: 8px 14px; cursor: pointer; box-shadow: 0 3px 0 var(--linie); }
+.knopf-zweit:active { transform: translateY(3px); box-shadow: none; }
+.knopf-zweit.warnung { color: var(--rot); }
+.knopf-text { font: inherit; font-weight: 700; background: none; border: 0; color: var(--knopf-leise); cursor: pointer; font-size: .85rem; }
+.knopf-text:hover { color: var(--rot); }
+
+/* --------------------------------------------- Formular ---- */
+.formular { display: grid; gap: 18px; background: var(--flaeche); border: 2px solid var(--linie); border-radius: var(--radius);
+            padding: 20px; box-shadow: 0 4px 0 var(--linie); }
+.feld { display: grid; gap: 8px; }
+.feld-titel { font-weight: 900; }
+.formular input[type=text], .formular input:not([type]), .formular input[type=time] {
+  font: inherit; font-weight: 700; padding: 12px 14px; border: 2px solid var(--linie); border-radius: 14px; background: var(--flaeche-2); color: var(--text); }
+.formular input:focus { outline: none; border-color: var(--blau); background: var(--flaeche); }
+.bereich-wahl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.bereich-kachel { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px;
+                  border: 2px solid var(--linie); border-radius: 16px; cursor: pointer; box-shadow: 0 3px 0 var(--linie); text-align: center; }
+.bereich-kachel input { position: absolute; opacity: 0; pointer-events: none; }
+.kachel-symbol { font-size: 1.8rem; width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+.kachel-name { font-size: .85rem; font-weight: 800; }
+.bereich-kachel:has(input:checked) { border-color: var(--blau); background: var(--blau-hell); box-shadow: 0 3px 0 var(--blau); }
+
+/* ------------------------------------------ Testmodus ---- */
+section.karte { margin-bottom: 14px; }
+.zeile { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+.zeile input { font: inherit; font-weight: 700; padding: 8px 10px; border: 2px solid var(--linie); border-radius: 12px; background: var(--flaeche-2); color: var(--text); }
+.szenario { display: flex; gap: 12px; align-items: baseline; margin-top: 10px; }
+.szenario .knopf-zweit { white-space: nowrap; }
+
+footer { max-width: 720px; margin: 0 auto; padding: 0 16px 30px; font-size: .78rem; color: var(--leise); font-weight: 600; }
+
+/* --------------------- Feier: Level-Aufstieg (A-08) und Medaillen ---- */
+.overlay { position: fixed; inset: 0; background: var(--overlay-bg); padding: 16px; display: flex; align-items: center;
+           justify-content: center; z-index: 10; animation: einblenden .3s ease-out; }
+#konfetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.overlay-box { position: relative; background: var(--flaeche); border: 2px solid var(--linie); border-radius: 28px; padding: 24px 30px 28px;
+               text-align: center; width: 100%; max-width: 420px; max-height: 94vh; overflow: auto; box-shadow: 0 8px 0 var(--overlay-schatten); animation: hochspringen .55s cubic-bezier(.2, 1.4, .4, 1); }
+.overlay-titel { font-size: 2rem; font-weight: 900; color: var(--lila-dunkel); margin: 4px 0 6px; }
+.overlay-box p { margin: 0 0 18px; }
+.huepfen { animation: huepfen 1s ease-in-out infinite; }
+@keyframes huepfen { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes einblenden { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hochspringen { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* --------------------------------------------- Handy ---- */
+@media (max-width: 560px) {
+  .held { grid-template-columns: auto 1fr; }
+  .tagesring { grid-column: 1 / -1; justify-self: center; }
+  .bereich-wahl { grid-template-columns: repeat(2, 1fr); }
+  nav a { padding: 6px 8px; font-size: .72rem; }
+  .levelkarte { flex-direction: column; text-align: center; }
+  .level-info { width: 100%; }
+}
+
+/* Feinschliff */
+nav a.leise { font-size: .82rem; font-weight: 800; }
+#uhrzeit-feld label { display: grid; gap: 8px; }
+#uhrzeit-feld input { justify-self: start; min-width: 160px; }
+.karte.frei { flex-wrap: wrap; text-align: center; }
+
+/* ------------------------------------- Punkte in der Kopfzeile ---- */
+.kopf-links { display: flex; align-items: center; gap: 14px; }
+.punkte-anzeige { position: relative; display: flex; align-items: center; gap: 7px; padding: 5px 14px 5px 6px;
+                  border-radius: 999px; background: var(--punkte-hell); border: 2px solid var(--punkte-rand); color: var(--punkte);
+                  font-weight: 900; font-size: 1rem; }
+/* Münze (reines CSS): goldener Kreis mit geprägtem Rand und Stern */
+.muenze { position: relative; display: inline-block; flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; vertical-align: middle;
+          background: radial-gradient(circle at 35% 30%, #fff1a8 0 12%, #ffd23f 40%, #f0a800 100%);
+          border: 2px solid #c98a00; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35), 0 2px 0 #9c6b00; }
+.muenze::after { content: "★"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+                 font-size: 12px; line-height: 1; color: #b47800; text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
+.muenze.klein { width: 20px; height: 20px; }
+.muenze.klein::after { font-size: 10px; }
+.punkte-plus { position: absolute; right: -6px; top: -14px; background: var(--gruen); color: #fff; border-radius: 999px;
+               padding: 1px 8px; font-size: .8rem; font-weight: 900; box-shadow: 0 2px 0 var(--gruen-dunkel);
+               animation: hochschweben 2.2s ease-out forwards; pointer-events: none; }
+@keyframes hochschweben { 0% { opacity: 0; transform: translateY(8px) scale(.6); } 15% { opacity: 1; transform: translateY(0) scale(1.1); }
+                          70% { opacity: 1; transform: translateY(-4px) scale(1); } 100% { opacity: 0; transform: translateY(-16px); } }
+.punkte-anzeige.aufleuchten { animation: aufleuchten .6s ease-out; }
+@keyframes aufleuchten { 0% { transform: scale(1); } 40% { transform: scale(1.12); box-shadow: 0 0 0 6px var(--punkte-hell); } 100% { transform: scale(1); } }
+
+/* ------------------------------------------- Hell/Dunkel-Schalter ---- */
+.thema-form { margin: 0; }
+.thema-knopf { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--linie); background: var(--flaeche-2);
+               font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+.thema-knopf:hover { border-color: var(--blau-rand); }
+
+/* ------------------------------------------ Feier: Medaille ---- */
+.feier-medaille { display: flex; align-items: center; gap: 14px; text-align: left; margin: 10px 0; padding: 10px 12px;
+                  border-radius: 18px; background: var(--gelb-hell); border: 2px solid var(--gelb-rand); }
+.medaille-gross { flex-shrink: 0; width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+                  font-size: 1.35rem; font-weight: 900; color: #6b4400; background: radial-gradient(circle at 35% 30%, #ffe680, #ffb800);
+                  border: 3px solid #e6a100; box-shadow: 0 4px 0 #c98a00; animation: drehen 1.2s ease-out; }
+@keyframes drehen { from { transform: rotateY(540deg) scale(.4); } to { transform: rotateY(0) scale(1); } }
+.feier-text { display: grid; gap: 2px; }
+.feier-text span { font-size: .9rem; color: var(--plan-text); }
+.punkte-update { margin: 14px 0 18px; padding: 10px 14px; border-radius: 16px; background: var(--flaeche-2); border: 2px solid var(--linie); }
+.buchung { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; font-size: .92rem; }
+.buchung b { color: var(--gruen-text); }
+.buchung.summe { border-top: 2px solid var(--linie); margin-top: 6px; padding-top: 8px; font-size: 1.05rem; font-weight: 900; }
+.buchung.summe b { color: var(--punkte); }
+
+/* Nachtmodus: Questcoon bekommt einen hellen Rand, damit er sich vom dunklen Grund abhebt */
+[data-thema="dunkel"] .questcoon { filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, .55)); }
+[data-thema="dunkel"] .knopf { color: #0f1113; }
+[data-thema="dunkel"] .plus { color: #0f1113; }
+
+@media (max-width: 560px) {
+  .kopf { justify-content: center; }
+  nav { justify-content: center; }
+  .punkte-anzeige { padding: 3px 10px 3px 5px; font-size: .9rem; }
+  .kopf-links { gap: 10px; }
+  .thema-knopf { width: 32px; height: 32px; font-size: .9rem; }
+}
+
+footer .version { display: block; margin-top: 6px; }
+
+/* ------------------------------------------------ iPhone (Projekt J) ---- */
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+button, a, label { touch-action: manipulation; }
+/* Abstand zu Notch / Dynamic Island und Home-Leiste, wenn die App im Vollbild vom Home-Bildschirm läuft */
+.kopf { padding-top: max(8px, env(safe-area-inset-top)); padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right)); }
+footer { padding-bottom: max(30px, env(safe-area-inset-bottom)); }
+/* iOS vergrößert die Seite bei Eingabefeldern unter 16 px – deshalb mindestens 16 px */
+.formular input[type=text], .formular input:not([type]), .formular input[type=time] { font-size: 16px; }
+.formular input[type=time] { min-height: 46px; -webkit-appearance: none; appearance: none; }
+.overlay { padding-top: max(16px, env(safe-area-inset-top)); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+.thema-knopf { flex-shrink: 0; }
