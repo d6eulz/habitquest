@@ -1,6 +1,6 @@
 /* HabitQuest (Projekt J) – Service Worker: speichert die App-Dateien auf dem iPhone,
    damit sie auch ohne Internet startet. Bei jeder neuen Version VERSION erhöhen. */
-const VERSION = "habitquest-j-23.12.26";
+const VERSION = "habitquest-j-23.12.26b";
 const DATEIEN = [
   "./", "index.html", "manifest.webmanifest", "css/style.css", "fonts/Nunito.ttf",
   "js/logik.js", "js/speicher.js", "js/questcoon.js", "js/animation.js", "js/app.js",

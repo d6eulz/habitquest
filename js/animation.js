@@ -29,12 +29,12 @@ const Animation = (function () {
     requestAnimationFrame(bild);
   }
 
-  /** Lässt alle Zähler mit data-von bis data-ziel hochlaufen (Kopfzeile und Feier-Einblendung). */
+  /** Lässt alle Zähler von data-von bis data-ziel laufen (Kopfzeile und Feier-Einblendung). */
   function punkteHochzaehlen() {
     const format = (n) => Math.round(n).toLocaleString("de-DE");
     document.querySelectorAll(".zaehler[data-von]").forEach((el) => {
       const von = Number(el.dataset.von), ziel = Number(el.dataset.ziel);
-      if (!(ziel > von)) return;
+      if (ziel === von) return;      // zählt hoch (Gutschrift) oder runter (Einlösen)
       const dauer = 900, start = performance.now() + 250;
       el.textContent = format(von);
       function schritt(zeit) {

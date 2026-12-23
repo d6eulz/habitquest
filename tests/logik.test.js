@@ -56,5 +56,15 @@ test("A-08 Punkte Level", () => {
 });
 test("A-08 Punkte Medaille = Tage", () => assert.deepEqual(L.ABZEICHEN_TAGE.map(L.punkteFuerAbzeichen), [7, 30, 90, 180, 360, 720, 1080]));
 
+// Shop
+test("Shop: Stufen 25, 50, 100, 200, 500", () => assert.deepEqual(L.EINLOESE_STUFEN, [25, 50, 100, 200, 500]));
+test("Shop: Einlösen nur mit genug Punkten", () => {
+  assert.equal(L.darfEinloesen(117, 100), true);
+  assert.equal(L.darfEinloesen(100, 100), true);     // genau passend
+  assert.equal(L.darfEinloesen(99, 100), false);
+  assert.equal(L.darfEinloesen(0, 25), false);
+  assert.equal(L.darfEinloesen(1000, 30), false);    // keine beliebigen Beträge
+});
+
 // Hilfen
 test("Wochentag", () => { assert.equal(L.wochentag("2027-01-11"), 0); assert.equal(L.wochentag("2027-01-17"), 6); });

@@ -15,6 +15,7 @@
   const ABZEICHEN_TAGE = [7, 30, 90, 180, 360, 720, 1080]; // A-07
   const PUNKTE_PRO_HAKEN = 10;                            // A-08
   const PUNKTE_PRO_LEVEL = 100;
+  const EINLOESE_STUFEN = [25, 50, 100, 200, 500];        // Shop: einlösbare Punktebeträge
 
   // ---------------------------------------------------------- Datums-Hilfen
   // Tage werden intern als fortlaufende Tagesnummer gerechnet (ohne Sommerzeit-Probleme).
@@ -112,12 +113,16 @@
   function punkteFuerLevel(alt, neu) { return PUNKTE_PRO_LEVEL * Math.max(0, neu - alt); }
   function punkteFuerAbzeichen(tage) { return tage; }
 
+  // ------------------------------------------------------------------ Shop
+  /** Einlösen ist nur mit einer der festen Stufen möglich und nur, wenn genug Punkte da sind. */
+  function darfEinloesen(punktestand, betrag) { return EINLOESE_STUFEN.includes(betrag) && punktestand >= betrag; }
+
   const Logik = {
     BEREICHE, MEDIKAMENTE, ZEITFENSTER_MINUTEN, JOKER_ZEITRAUM_TAGE, ABZEICHEN_TAGE,
-    PUNKTE_PRO_HAKEN, PUNKTE_PRO_LEVEL,
+    PUNKTE_PRO_HAKEN, PUNKTE_PRO_LEVEL, EINLOESE_STUFEN,
     tagNr, isoAusNr, plusTage, isoTag, isoMinute, wochentag,
     einnahmeStatus, aktuelleSerie, levelAusSerien, anforderungFuerLevel, tageBisNaechstesLevel,
-    darfNeueGewohnheitAnlegen, verdienteAbzeichen, punkteFuerHaken, punkteFuerLevel, punkteFuerAbzeichen,
+    darfNeueGewohnheitAnlegen, verdienteAbzeichen, punkteFuerHaken, punkteFuerLevel, punkteFuerAbzeichen, darfEinloesen,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = Logik;   // für die Tests mit Node
   else global.Logik = Logik;

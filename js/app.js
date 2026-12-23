@@ -1,13 +1,13 @@
 /* HabitQuest (Projekt J) – Oberfläche und Abläufe der iPhone-Web-App.
  *
  * Entspricht app.py + templates/ der Version 20.12.26F, läuft aber komplett im Browser:
- * zwei Ansichten („Heute“ und „Neue Gewohnheit“), umgeschaltet über die Adresse (#/heute, #/neu).
+ * drei Ansichten („Heute“, „Neue Gewohnheit“, „Shop“), umgeschaltet über die Adresse (#/heute, #/neu, #/shop).
  */
 (function () {
   "use strict";
   const L = window.Logik;
   const S = Speicher;
-  const VERSION = "J-23.12.26";
+  const VERSION = "J-23.12.26b";
 
   // Symbol und Farbe je Bereich (reine Optik)
   const BEREICH_STIL = {
@@ -175,9 +175,10 @@
     zahl.textContent = tausender(stand);
     zahl.dataset.ziel = stand;
     const plus = $("#punkte-plus");
-    if (punkteVorher != null && stand > punkteVorher) {
+    if (punkteVorher != null && stand !== punkteVorher) {
       zahl.dataset.von = punkteVorher;
-      plus.textContent = `+${stand - punkteVorher}`;
+      plus.textContent = vorzeichen(stand - punkteVorher);
+      plus.classList.toggle("minus", stand < punkteVorher);
       plus.hidden = false;
       plus.style.animation = "none"; void plus.offsetWidth; plus.style.animation = "";   // Animation neu starten
     } else {
@@ -187,7 +188,31 @@
       a.classList.toggle("aktiv", a.dataset.ansicht === aktuelleAnsicht()));
   }
 
-  const aktuelleAnsicht = () => (location.hash === "#/neu" ? "neu" : "heute");
+  const aktuelleAnsicht = () => ({ "#/neu": "neu", "#/shop": "shop" }[location.hash] || "heute");
+  const vorzeichen = (n) => (n < 0 ? `−${-n}` : `+${n}`);
+
+  /** Feier-Einblendung mit Konfetti – gleich aufgebaut für Level-Aufstieg, Medaille und Einlösen im Shop. */
+  function feierOverlay({ titel, text, medaillen = [], buchungen, punkteVorher }) {
+    const stand = S.punktestand();
+    return `
+      <div class="overlay" id="overlay"><canvas id="konfetti"></canvas>
+        <div class="overlay-box">${questcoon("jubel", 150, "huepfen")}
+          <div class="overlay-titel">${esc(titel)}</div>
+          ${text ? `<p>${esc(text)}</p>` : ""}
+          ${medaillen.map((m) => `<div class="feier-medaille"><div class="medaille-gross">${m.tage}</div>
+            <div class="feier-text"><b>${m.tage}-Tage-Medaille</b> für „${esc(m.name)}“<span>${esc(m.spruch)}</span></div></div>`).join("")}
+          <div class="punkte-update">
+            ${buchungen.map(([grund, betrag]) => `<div class="buchung ${betrag < 0 ? "minus" : ""}"><span>${esc(grund)}</span><b>${vorzeichen(betrag)}</b></div>`).join("")}
+            <div class="buchung summe"><span>Neuer Punktestand</span>
+              <b><span class="muenze klein" aria-hidden="true"></span> <span class="zaehler" data-von="${punkteVorher || 0}" data-ziel="${stand}">${tausender(stand)}</span></b></div>
+          </div>
+          <button class="knopf gross" id="weiter">Weiter</button>
+        </div></div>`;
+  }
+  function feierStarten() {
+    Animation.konfetti(document.getElementById("konfetti"));
+    $("#weiter").addEventListener("click", () => $("#overlay").remove());
+  }
 
   function zeigeHeute() {
     const now = jetzt();
@@ -243,21 +268,10 @@
     let feierHtml = "";
     if (a && a.feier) {
       const f = a.feier;
-      feierHtml = `
-      <div class="overlay" id="overlay"><canvas id="konfetti"></canvas>
-        <div class="overlay-box">${questcoon("jubel", 150, "huepfen")}
-          ${f.level ? `<div class="overlay-titel">Level ${f.level} erreicht!</div>
-            <p>Neue Gewohnheit freigeschaltet – du kannst jetzt ${f.level} Gewohnheiten gleichzeitig pflegen.</p>`
-                    : `<div class="overlay-titel">Neue Medaille!</div>`}
-          ${f.medaillen.map((m) => `<div class="feier-medaille"><div class="medaille-gross">${m.tage}</div>
-            <div class="feier-text"><b>${m.tage}-Tage-Medaille</b> für „${esc(m.name)}“<span>${esc(m.spruch)}</span></div></div>`).join("")}
-          <div class="punkte-update">
-            ${a.buchungen.map(([grund, betrag]) => `<div class="buchung"><span>${esc(grund)}</span><b>+${betrag}</b></div>`).join("")}
-            <div class="buchung summe"><span>Neuer Punktestand</span>
-              <b><span class="muenze klein" aria-hidden="true"></span> <span class="zaehler" data-von="${a.punkteVorher || 0}" data-ziel="${S.punktestand()}">${tausender(S.punktestand())}</span></b></div>
-          </div>
-          <button class="knopf gross" id="weiter">Weiter</button>
-        </div></div>`;
+      feierHtml = feierOverlay({
+        titel: f.level ? `Level ${f.level} erreicht!` : "Neue Medaille!",
+        text: f.level ? `Neue Gewohnheit freigeschaltet – du kannst jetzt ${f.level} Gewohnheiten gleichzeitig pflegen.` : "",
+        medaillen: f.medaillen, buchungen: a.buchungen, punkteVorher: a.punkteVorher });
     }
 
     $("#inhalt").innerHTML = `
@@ -297,10 +311,50 @@
 
     rahmenAktualisieren(a ? a.punkteVorher : null);
     Animation.punkteHochzaehlen();
-    if (a && a.feier) {
-      Animation.konfetti(document.getElementById("konfetti"));
-      $("#weiter").addEventListener("click", () => $("#overlay").remove());
+    if (a && a.feier) feierStarten();
+    window.scrollTo(0, 0);
+  }
+
+  // ---------------------------------------------------------------- Shop
+  function einloesen(betrag) {
+    const stand = S.punktestand();
+    if (!L.darfEinloesen(stand, betrag)) {
+      meldungen.push({ art: "fehler", text: `Nicht genug Punkte: Für ${betrag} Punkte fehlen dir noch ${betrag - stand}. ` +
+        "Hake deine Gewohnheiten ab, dann klappt es bald!" });
+      zeigeShop();
+      return;
     }
+    const buchung = S.punkteBuchen(L.isoMinute(jetzt()), `Eingelöst: ${betrag} Punkte`, -betrag);
+    anzeige = { punkteVorher: stand, buchungen: [buchung], einloesung: betrag };
+    zeigeShop();
+  }
+
+  function zeigeShop() {
+    const a = anzeige; anzeige = null;
+    const stand = S.punktestand();
+    const kacheln = L.EINLOESE_STUFEN.map((b) => {
+      const moeglich = L.darfEinloesen(stand, b);
+      return `
+        <div class="karte shop-kachel ${moeglich ? "" : "zu-teuer"}">
+          <span class="muenze gross" aria-hidden="true"></span>
+          <div class="shop-betrag">${b}</div><div class="leise">Punkte</div>
+          <button class="knopf voll-breit ${moeglich ? "" : "knopf-grau"}" data-einloesen="${b}">Einlösen</button>
+          ${moeglich ? "" : `<div class="leise shop-fehlt">noch ${b - stand}</div>`}
+        </div>`;
+    }).join("");
+    $("#inhalt").innerHTML = `
+      ${meldungenHtml()}
+      <section class="held klein">
+        <div class="held-figur">${questcoon("froh", 100, "wippen")}</div>
+        <div class="sprechblase">Willkommen im Shop! Du hast <b>${tausender(stand)}</b> Punkte. Tippe auf einen Betrag, um ihn einzulösen.</div>
+      </section>
+      <h1 class="shop-titel">Punkte einlösen</h1>
+      <section class="shop-raster">${kacheln}</section>
+      ${a && a.einloesung ? feierOverlay({ titel: "Glückwunsch!", text: `Du hast ${a.einloesung} Punkte eingelöst.`,
+                                            buchungen: a.buchungen, punkteVorher: a.punkteVorher }) : ""}`;
+    rahmenAktualisieren(a ? a.punkteVorher : null);
+    Animation.punkteHochzaehlen();
+    if (a && a.einloesung) feierStarten();
     window.scrollTo(0, 0);
   }
 
@@ -351,7 +405,7 @@
     window.scrollTo(0, 0);
   }
 
-  function anzeigen() { if (aktuelleAnsicht() === "neu") zeigeNeu(); else zeigeHeute(); }
+  function anzeigen() { ({ neu: zeigeNeu, shop: zeigeShop, heute: zeigeHeute })[aktuelleAnsicht()](); }
 
   // ---------------------------------------------------------------- Start
   function start() {
@@ -364,7 +418,9 @@
       const ab = e.target.closest("[data-abhaken]");
       if (ab) { ab.disabled = true; abhaken(Number(ab.dataset.abhaken)); return; }
       const lo = e.target.closest("[data-loeschen]");
-      if (lo) loeschen(Number(lo.dataset.loeschen));
+      if (lo) { loeschen(Number(lo.dataset.loeschen)); return; }
+      const ein = e.target.closest("[data-einloesen]");
+      if (ein) einloesen(Number(ein.dataset.einloesen));
     });
     window.addEventListener("hashchange", anzeigen);
     // Kommt die App nach Stunden aus dem Hintergrund zurück (neuer Tag), Ansicht neu berechnen

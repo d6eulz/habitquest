@@ -291,3 +291,17 @@ footer { padding-bottom: max(30px, env(safe-area-inset-bottom)); }
 .formular input[type=time] { min-height: 46px; -webkit-appearance: none; appearance: none; }
 .overlay { padding-top: max(16px, env(safe-area-inset-top)); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
 .thema-knopf { flex-shrink: 0; }
+
+/* ------------------------------------------------------- Shop (Projekt J) ---- */
+.shop-titel { margin: 6px 0 12px; }
+.shop-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.shop-kachel { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 14px; text-align: center; }
+.shop-betrag { font-size: 1.9rem; font-weight: 900; color: var(--punkte); line-height: 1.1; margin-top: 6px; }
+.shop-kachel .knopf { margin-top: 10px; }
+.shop-kachel.zu-teuer .muenze, .shop-kachel.zu-teuer .shop-betrag { opacity: .45; }
+.knopf-grau { background: var(--flaeche-2); color: var(--leise) !important; box-shadow: 0 4px 0 var(--linie); border: 2px solid var(--linie); }
+.shop-fehlt { margin-top: 4px; font-size: .8rem; }
+.muenze.gross { width: 54px; height: 54px; border-width: 3px; }
+.muenze.gross::after { font-size: 26px; }
+.punkte-plus.minus { background: var(--rot); box-shadow: 0 2px 0 #a11d23; }
+.buchung.minus b { color: var(--rot-text); }

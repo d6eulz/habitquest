@@ -1,8 +1,8 @@
 # HabitQuest – Projekt J (iPhone-Web-App)
 
-**Version J-23.12.26** · eigenständiger Zweig, unabhängig vom Hauptprojekt `HabitQuest_Projekt` (Abgabefassung 20.12.26F).
+**Version J-23.12.26b** · eigenständiger Zweig, unabhängig vom Hauptprojekt `HabitQuest_Projekt` (Abgabefassung 20.12.26F).
 
-HabitQuest läuft hier **komplett im Browser des iPhones**: Es ist kein Mac und kein Server nötig, die App funktioniert auch offline, und alle Daten bleiben nur auf dem iPhone. Funktionen und Spielregeln entsprechen Version 20.12.26F: Gewohnheiten mit Wenn-dann-Plan, Medikamente mit Zeitfenster ±60 Minuten, Serie mit Joker, Level mit Freischaltung, Medaillen, Punkte, Feier mit Konfetti, Nacht- und heller Modus, Questcoon. Einen Testmodus gibt es nicht.
+HabitQuest läuft hier **komplett im Browser des iPhones**: Es ist kein Mac und kein Server nötig, die App funktioniert auch offline, und alle Daten bleiben nur auf dem iPhone. Funktionen und Spielregeln entsprechen Version 20.12.26F: Gewohnheiten mit Wenn-dann-Plan, Medikamente mit Zeitfenster ±60 Minuten, Serie mit Joker, Level mit Freischaltung, Medaillen, Punkte, Feier mit Konfetti, Nacht- und heller Modus, Questcoon. Neu in Projekt J ist der **Shop**: Dort lassen sich 25, 50, 100, 200 oder 500 Punkte einlösen, aber nur, wenn genug Punkte da sind. Sonst erscheint eine Fehlermeldung. Nach dem Einlösen kommt eine Glückwunsch-Einblendung mit Konfetti. Einen Testmodus gibt es nicht.
 
 ---
 
@@ -46,7 +46,7 @@ python3 -m http.server 8000
 ```
 Dann im Browser `http://localhost:8000` öffnen. Beenden mit Strg + C.
 
-**Tests der Spielregeln** (Node.js nötig): `node --test` im Ordner `Projekt J` startet 20 Tests mit denselben Fällen wie die Python-Tests von Version 20.12.26F.
+**Tests der Spielregeln** (Node.js nötig): `node --test` im Ordner `Projekt J` startet 22 Tests: dieselben Fälle wie die Python-Tests von Version 20.12.26F und dazu die Shop-Regeln.
 
 ---
 
@@ -55,9 +55,9 @@ Dann im Browser `http://localhost:8000` öffnen. Beenden mit Strg + C.
 | Datei | Aufgabe |
 |---|---|
 | `index.html` | Grundgerüst der App: Kopfzeile mit Punkten, Menü, Fußzeile; Einstellungen für den iPhone-Home-Bildschirm |
-| `js/logik.js` | Spielregeln (Serie, Joker, Level, Freischaltung, Zeitfenster, Medaillen, Punkte), aus `logic.py` übertragen |
+| `js/logik.js` | Spielregeln (Serie, Joker, Level, Freischaltung, Zeitfenster, Medaillen, Punkte, Einlösen) |
 | `js/speicher.js` | Speichern und Laden im iPhone (localStorage); gleiche Datenstruktur wie die Datenbank im Hauptprojekt |
-| `js/app.js` | Oberfläche und Abläufe: Ansichten „Heute“ und „Neue Gewohnheit“, Abhaken, Löschen, Feier, Questcoon-Sätze |
+| `js/app.js` | Oberfläche und Abläufe: Ansichten „Heute“, „Neue Gewohnheit“ und „Shop“, Abhaken, Löschen, Einlösen, Feier, Questcoon-Sätze |
 | `js/questcoon.js` | Questcoon als SVG-Zeichnung (froh, jubelnd, ruhig) |
 | `js/animation.js` | Konfetti und hochzählender Punktestand |
 | `css/style.css` | Design (hell und Nachtmodus), dazu Anpassungen für Notch, Home-Leiste und Eingabefelder auf dem iPhone |
